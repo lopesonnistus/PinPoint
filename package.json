@@ -1,0 +1,11 @@
+{
+  "name": "pinpoint-bowling",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PINPOINT motion-controlled 3D ten-pin bowling game",
+  "engines": {"node": ">=18"},
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "test": "node --test tests/*.test.js"},
+  "dependencies": {"@dimforge/rapier3d-compat": "0.15.1", "express": "4.21.2", "qrcode": "1.5.4", "socket.io": "4.8.1", "three": "0.170.0"}
+}

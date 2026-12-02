@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181715"><title>PINPOINT — Motion Bowling</title><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","@dimforge/rapier3d-compat":"/vendor/rapier/rapier.es.js","three/addons/":"/vendor/three/examples/jsm/"}}</script></head><body class="display-body">
+<div id="app"><canvas id="game"></canvas><div class="grain"></div>
+<header class="topbar"><div class="brand"><span class="brand-mark">P</span><div><b>PINPOINT</b><small>THE BOWLING CLUB</small></div></div><div class="top-meta"><span class="status-dot" id="connection-dot"></span><span id="connection-text">DISPLAY READY</span><span class="separator"></span><button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button><input id="sound-volume" type="range" min="0" max="100" value="45" aria-label="Sound volume" title="Volume"></div></header>
+<div class="menu-panel" id="menu">
+<div class="menu-kicker"><span class="kicker-line"></span> THE ART OF THE PERFECT ROLL <span class="kicker-line"></span></div>
+<div class="eyebrow">WELCOME TO THE CLUB</div>
+<h1>Find your<br><em>perfect line.</em></h1>
+<p class="intro">Set your aim. Feel the momentum.<br>Let every roll tell its own story.</p>
+<div class="menu-highlights"><span><i>01</i> MOTION CONTROL</span><span><i>02</i> REAL PIN PHYSICS</span><span><i>03</i> TEN-PIN SCORING</span></div>
+<div class="menu-controls">
+<label>GAME MODE<select id="mode-select"><option value="classic">Classic · 10 frames</option><option value="practice">Practice · unlimited</option><option value="challenge">Challenge · 5 throws</option></select></label>
+<label>DIFFICULTY<select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+<button class="primary-button" id="play-button"><span class="button-copy">Start your game<small>STEP UP TO THE LANE</small></span><span class="button-arrow">↗</span></button>
+</div>
+<div class="menu-links"><button class="text-button" id="how-button">How to play <span>↗</span></button><span class="menu-link-divider"></span><button class="text-button" id="about-button">About PINPOINT <span>↗</span></button></div>
+<div class="menu-signoff"><span>EST. FOR THE LOVE OF THE GAME</span><span>MADE BY ONNISTUS LOPES</span></div>
+</div>
+<div class="score-panel hidden" id="score-panel"><div class="eyebrow" id="game-mode-label">CLASSIC GAME</div><div class="score-title"><span>FRAME <b id="frame-number">1</b></span><span class="total-score">SCORE <b id="total-score">0</b></span></div><div class="scorecard" id="scorecard"></div><div class="roll-line"><span id="roll-status">Ready to bowl</span><span id="fallen-label">0 / 10 pins</span></div><div class="game-actions"><button id="pause-button" class="small-button">Pause</button><button id="restart-button" class="small-button">New game</button></div></div>
+<div class="pair-card" id="pair-card"><div class="pair-heading"><span class="pair-icon">⌁</span><div><b>Connect your phone</b><small>Use your phone as the controller</small></div></div><div class="qr-holder"><img id="qr-image" alt="QR code to connect phone"><div class="qr-placeholder" id="qr-placeholder">Loading<br>session…</div></div><div class="room-code" id="room-code">ROOM ———</div><div class="pair-state"><span class="status-dot" id="pair-dot"></span><span id="pair-status">Waiting for controller</span></div><div class="latency" id="latency">Latency -- ms</div></div>
+<div class="shot-hud hidden" id="shot-hud"><div class="aim-label">AIM <b id="aim-value">CENTRE</b></div><div class="aim-track"><div class="aim-marker" id="aim-marker"></div></div><div class="power-label">THROW POWER <b id="power-value">—</b></div><div class="power-track"><div id="power-bar"></div></div></div>
+<div class="toast hidden" id="toast"></div><div class="result-overlay hidden" id="result-overlay"><div class="result-content"><div class="eyebrow">SHOT RESULT</div><h2 id="result-title">STRIKE!</h2><p id="result-subtitle">10 pins down</p><button class="primary-button" id="continue-button">Continue <span>→</span></button></div></div>
+<div class="modal hidden" id="modal"><div class="modal-card"><button class="close-button" id="modal-close">×</button><h2 id="modal-title"></h2><div id="modal-content"></div></div></div><div class="bottom-note" id="bottom-note">TILT TO AIM · FLICK FORWARD TO THROW</div></div>
+<script src="/socket.io/socket.io.js"></script><script type="module" src="game.js"></script></body></html>
