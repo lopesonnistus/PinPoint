@@ -14,12 +14,7 @@ app.set('trust proxy', true);
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: false }, pingInterval: 25000, pingTimeout: 20000 });
 const rooms = new Map();
-app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules/three')));
-// Rapier's browser bundle has had different file names across releases; serve whichever exists.
-const RAPIER_DIR = path.join(__dirname, 'node_modules/@dimforge/rapier3d-compat');
-const RAPIER_FILE = ['rapier.es.js', 'rapier.mjs', 'dist/rapier.mjs', 'dist/rapier.es.js'].map(f => path.join(RAPIER_DIR, f)).find(f => fs.existsSync(f));
-if (!RAPIER_FILE) console.error('WARNING: Rapier bundle not found. Run npm install.');
-app.get('/vendor/rapier/rapier.es.js', (_req, res) => RAPIER_FILE ? res.type('application/javascript').sendFile(RAPIER_FILE) : res.status(404).end());
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/healthz', (_req, res) => res.json({ ok: true, service: 'pinpoint', rooms: rooms.size }));
 app.get('/api/session', (req, res) => {
